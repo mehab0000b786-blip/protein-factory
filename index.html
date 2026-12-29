@@ -2,6 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protein Factory Wadakkanchery | Gym Supplements & Whey Protein</title>
 <meta name="claude:search" content="Online store page for a gym supplements shop. Visitors browse and search sample products, filter by category, fill a cart and send the order on WhatsApp. Light cream and sage design.">
@@ -120,13 +121,13 @@ footer{background:#f1e6cd;color:var(--ink);border-top:2px solid var(--gold)}
 </style>
 <style>
 /* Forest green on cream */
-:root{--cream:#fffbea;--sage:#e8f0e2;--deep:#1f5c38;--ink:#173b27;--gold:#8fae5d;--goldText:#4c6b2f;--line:#e4e8d3}
+:root{color-scheme:only light;--cream:#fffbea;--sage:#e8f0e2;--deep:#1f5c38;--ink:#173b27;--gold:#8fae5d;--goldText:#4c6b2f;--line:#e4e8d3}
 h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
 .announce{background:var(--deep);color:#fff;text-align:center;font-size:.85rem;padding:8px 16px}
 header{background:#fffbeaf0}
 .hero{background:#fff8dc;animation:none;padding:56px 0 30px}
 .trio::before{border-color:#8fae5d;background:radial-gradient(#fffef6,#eef3cf 70%,transparent 71%)}
-.trio svg{width:38%}.trio svg:nth-child(2){width:50%}
+.trio svg{width:42%}.trio svg:nth-child(2){width:58%}
 .wave{display:block;width:100%;min-height:80px;background:linear-gradient(#fff8dc 40%,#fff 60%)}
 body,#categories,#products,#order-steps,#faq{background-color:#fff}
 .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:170px;gap:14px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
@@ -318,7 +319,7 @@ const setMenu = open => { $("menu").classList.toggle("open",open); $("toggle").s
 $("toggle").onclick = () => setMenu(!$("menu").classList.contains("open"));
 $("menu").onclick = e => { if (e.target.closest("a")) setMenu(false); };
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
-$("trio").innerHTML = [2,0,3].map(i => art(PRODUCTS[i])).join("");
+$("trio").innerHTML = [1,0].map(i => art(PRODUCTS[i])).join("");
 
 /* Product structured data is published only for real products */
 if (!SAMPLE) {
