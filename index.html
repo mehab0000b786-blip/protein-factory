@@ -351,11 +351,12 @@ try {
 } catch (e) { cart = {}; }
 
 let category = "All";
+const pic = p => p.img ? `<img src="${p.img}" alt="${p.name} - Protein Factory Wadakkanchery" onerror="this.outerHTML=art(find(${p.id}))">` : art(p);
 function renderProducts(){
  const q = $("search").value.trim().toLowerCase();
  const list = PRODUCTS.filter(p => (category==="All" || p.cat===category) && (p.name+" "+p.cat).toLowerCase().includes(q));
- $("grid").innerHTML = list.map(p => `<article class="card"><div class="art">${p.img?`<img src="${p.img}" alt="${p.name} - Protein Factory Wadakkanchery" loading="lazy" data-id="${p.id}">`:art(p)}</div><div class="info"><span class="tag">${p.cat}${SAMPLE?" (sample)":""}</span><h3>${p.name}</h3><p class="price">${money(p.price)}</p><button class="btn" data-add="${p.id}">Add to cart</button></div></article>`).join("");
- $("grid").querySelectorAll("img").forEach(i => i.onerror = () => i.outerHTML = art(find(+i.dataset.id)));
+ $("grid").innerHTML = list.map(p => `<article class="card shop-card"><a class="product-cover" href="#product/${p.id}" aria-label="View ${p.name}"><div class="art">${pic(p)}</div><div class="info"><span class="tag">${p.cat}</span><h3>${p.name}</h3><p class="price">${money(p.price)}</p></div></a><div class="card-actions"><button class="btn" data-add="${p.id}">Add to cart</button><a class="view-link" href="#product/${p.id}">View details →</a></div></article>`).join("");
+ $("grid").querySelectorAll("img").forEach(i => i.onerror = () => {i.outerHTML = art(find(+i.closest('.product-cover').getAttribute('href').split('/').pop()));});
  $("status").textContent = list.length ? `${list.length} product(s) shown` : "No products match. Clear the search or choose All.";
 }
 
@@ -400,7 +401,7 @@ const setMenu = open => { $("menu").classList.toggle("open",open); $("toggle").s
 $("toggle").onclick = () => setMenu(!$("menu").classList.contains("open"));
 $("menu").onclick = e => { if (e.target.closest("a")) setMenu(false); };
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
-const pic = p => p.img ? `<img src="${p.img}" alt="${p.name} - Protein Factory Wadakkanchery" onerror="this.outerHTML=art(find(${p.id}))">` : art(p);
+
 $("trio").innerHTML = [0,1].map(i => pic(PRODUCTS[i])).join("");
 
 /* Product structured data is published only for real products */
@@ -450,56 +451,56 @@ renderCart();
   };
   tiles.appendChild(b);
  });
- if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".wave").pauseAnimations();
+ if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".wave").pauseAnimations?.();
 })();
 </script>
-<section id="productPage" hidden aria-label="Product details"><div class="wrap"><button class="btn ghost" id="backProducts">← Back to shop</button><div id="pageBody"></div></div></section>
-<style>
-:root{color-scheme:dark;--cream:#f5ead4;--cream2:#d9cbb1;--ink:#111b2b;--navy:#101b30;--gold:#f5ead4;--goldText:#f5ead4;--line:#34445c}
-body{background:#0b1220;color:#f5ead4} .announce,.marquee{background:#142139;color:#f5ead4}.wave text{fill:#f5ead4}.wave path{stroke:#263b59}.logo,.tag{color:#f5ead4}.btn,.chip[aria-pressed="true"],button[data-add]{background:#f5ead4!important;color:#101b30!important;border-color:#f5ead4!important}.btn:hover{background:#fff8e9!important;transform:translateY(-2px)}.btn.ghost{background:#18253b!important;color:#f5ead4!important;border-color:#64738a!important}
-#productPage[hidden]{display:none!important}body.product-view main,body.product-view .hero,body.product-view .wave,body.product-view footer{display:none!important}#productPage{min-height:75vh;padding:32px 0 70px;background:radial-gradient(ellipse at top right,#213753,#0b1220 70%);color:#f5ead4}#productPage .wrap{max-width:1100px}.page-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,64px);align-items:center;margin:28px 0}.page-photo{background:linear-gradient(145deg,#263b58,#15243a);border:1px solid #435672;border-radius:24px;min-height:340px;display:grid;place-items:center;padding:24px;box-shadow:0 20px 40px #0005}.page-photo img,.page-photo svg{width:100%;height:350px;object-fit:contain;filter:drop-shadow(0 18px 14px #0006);animation:floatIn .45s ease-out}.page-info h1{font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.15;margin:12px 0;color:#f5ead4}.page-info p{color:#d9cbb1;margin:12px 0}.page-info .price{font-size:2rem;font-weight:800}.page-info .detail-actions{margin:22px 0}.page-info .btn{cursor:pointer}.page-note{border:1px solid #435672;border-radius:14px;padding:14px;background:#15243a}.card .detail-link{color:#f5ead4;text-decoration:none}.card .detail-link:hover{text-decoration:underline}.card .art{cursor:pointer}.tiles button{color:#f5ead4}.soft,footer{color:#f5ead4}.soft h2,.soft h3{color:#f5ead4}@keyframes floatIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@media(max-width:700px){.page-layout{grid-template-columns:1fr}.page-photo{min-height:220px}.page-photo img,.page-photo svg{height:240px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+<style id="shop-final">
+:root{color-scheme:dark;--bg:#0b1220;--surface:#18263c;--cream:#f5ead4;--read:#f2f5fc;--muted:#c6d3e6;--accent:#9bc9ff}
+body,main,#categories,#products,#order-steps,#faq,.soft{background:var(--bg)!important;color:var(--read)!important}
+body :is(h1,h2,h3,h4,summary,label,li,.info,.price,.detail-link,.tiles button,.tag,.muted){color:var(--read)!important}
+body p,body .page-note{color:var(--muted)!important}
+body .price{color:var(--cream)!important}
+body a:not(.btn){color:var(--accent)}
+body .logo,body footer a{color:var(--cream)!important}
+body .btn,body button[data-add],body #openCart,body .chip[aria-pressed="true"]{background:var(--cream)!important;color:#111b2b!important;border:1px solid var(--cream)!important}
+body .btn.ghost,body #toggle,body .chip:not([aria-pressed="true"]),body .qty{background:#20324d!important;color:var(--read)!important;border:1px solid #627a99!important}
+body .btn *,body #openCart *{color:inherit!important}
+body .card,body .tiles button,body .panel,body .item,body dialog{background:linear-gradient(145deg,#22334d,#142137)!important;color:var(--read)!important;border:1px solid #435977!important}
+body .rv,body .rv.in{opacity:1!important;transform:none!important}
+body .shop-card{display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+body .shop-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px #0006}
+.product-cover{display:block;text-decoration:none!important;flex:1;cursor:pointer}
+.product-cover .art{background:radial-gradient(ellipse at center,#344c6b,#1a2940)!important;overflow:hidden}
+.product-cover .art img,.product-cover .art svg{transition:transform .3s;object-fit:contain}
+.product-cover:hover .art img,.product-cover:hover .art svg{transform:scale(1.05)}
+.card-actions{padding:0 16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.view-link{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#productPage[hidden]{display:none!important}body.product-view main,body.product-view .hero,body.product-view .wave,body.product-view footer{display:none!important}
+#productPage{min-height:80vh;background:radial-gradient(ellipse at 85% 0%,#263e5d,#0b1220 65%);padding:24px 0 60px;color:var(--read)}
+#productPage .wrap{max-width:1150px}.page-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin:24px 0}
+.page-photo{background:radial-gradient(ellipse,#385475,#19283e);border:1px solid #4c6483;border-radius:24px;display:grid;place-items:center;min-height:360px;padding:24px;box-shadow:0 18px 36px #0005}
+.page-photo img,.page-photo svg{width:100%;height:340px;object-fit:contain;filter:drop-shadow(0 14px 12px #0006)}
+.page-info h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:12px 0;color:var(--read)!important}.page-info .price{font-size:2rem;font-weight:800}.detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.page-note{padding:14px;border:1px solid #506783;border-radius:14px;background:#19283e}.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.related-grid a{background:#1c2c44;border:1px solid #435977;border-radius:16px;padding:12px;text-decoration:none}.related-grid img,.related-grid svg{width:100%;height:130px;object-fit:contain}.related-grid strong{display:block;color:var(--read);margin-top:8px}.related-grid span{color:var(--cream)}
+@media(max-width:700px){.page-layout{grid-template-columns:1fr;gap:18px}.page-photo{min-height:220px}.page-photo img,.page-photo svg{height:230px}.card-actions{padding:0 10px 12px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<section id="productPage" hidden aria-label="Product details"><div class="wrap"><a class="btn ghost" href="#products">← Back to shop</a><div id="pageBody"></div></div></section>
 <script>
 (function(){
- const page=document.getElementById('productPage'), body=document.getElementById('pageBody');
+ const page=$('productPage'), body=$('pageBody');
  function route(){
   const m=location.hash.match(/^#product\/(\d+)$/), p=m&&find(+m[1]);
   document.body.classList.toggle('product-view',!!p);page.hidden=!p;
   if(!p){document.title='Protein Factory Wadakkanchery | Gym Supplements';return;}
   document.title=p.name+' | Protein Factory';
-  body.innerHTML=`<div class="page-layout"><div class="page-photo">${pic(p)}</div><div class="page-info"><span class="tag">${p.cat}</span><h1>${p.name}</h1><p class="price">${money(p.price)}</p><p>Explore this ${p.cat.toLowerCase()} product. Contact the store to confirm the exact pack, ingredients, availability and final price.</p><div class="detail-actions"><button class="btn" id="pageAdd">Add to cart</button><button class="btn ghost" id="pageOrder">Order on WhatsApp</button></div><p class="page-note">Sample listing and price. Confirm details with the store before ordering.</p></div></div>`;
-  document.getElementById('pageAdd').onclick=()=>{cart[p.id]=Math.min((cart[p.id]||0)+1,99);renderCart();document.getElementById('pageAdd').textContent='Added ✓';};
-  document.getElementById('pageOrder').onclick=()=>window.open(wa('Hello Protein Factory, I would like to order '+p.name+'. Please confirm stock and final price.'),'_blank','noopener');
+  const related=[...PRODUCTS.filter(x=>x.id!==p.id&&x.cat===p.cat),...PRODUCTS.filter(x=>x.id!==p.id&&x.cat!==p.cat)].slice(0,4);
+  body.innerHTML=`<div class="page-layout"><div class="page-photo">${pic(p)}</div><div class="page-info"><span class="tag">${p.cat}</span><h1>${p.name}</h1><p class="price">${money(p.price)}</p><p>Sample listing. Ask the store for the exact pack, ingredients, availability and final price.</p><div class="detail-actions"><button class="btn" id="pageAdd">Add to cart</button><button class="btn ghost" id="pageOrder">Order on WhatsApp</button></div><p class="page-note">Price and stock are confirmed by the store before ordering.</p></div></div><h2>More products</h2><div class="related-grid">${related.map(x=>`<a href="#product/${x.id}">${pic(x)}<strong>${x.name}</strong><span>${money(x.price)}</span></a>`).join('')}</div>`;
+  $('pageAdd').onclick=()=>{cart[p.id]=Math.min((cart[p.id]||0)+1,99);renderCart();$('pageAdd').textContent='Added ✓';};
+  $('pageOrder').onclick=()=>window.open(wa('Hello Protein Factory, I would like to order '+p.name+'. Please confirm stock and final price.'),'_blank','noopener');
   window.scrollTo(0,0);
  }
- document.getElementById('backProducts').onclick=()=>{location.hash='products';};
- document.getElementById('grid').addEventListener('click',e=>{if(e.target.closest('[data-add],a'))return;const c=e.target.closest('.card');if(!c)return;const b=c.querySelector('[data-add]');if(b)location.hash='product/'+b.dataset.add;});
- function enhance(){document.querySelectorAll('#grid .card').forEach(c=>{const b=c.querySelector('[data-add]'),h=c.querySelector('h3');if(!b||!h||h.querySelector('a'))return;const a=document.createElement('a');a.className='detail-link';a.href='#product/'+b.dataset.add;a.textContent=h.textContent;h.replaceChildren(a);});}
- new MutationObserver(enhance).observe(document.getElementById('grid'),{childList:true});enhance();window.addEventListener('hashchange',route);route();
+ window.addEventListener('hashchange',route);route();
 })();
-</script><style id="contrast-fix">
-:root{color-scheme:dark;--cream:#f5ead4;--ink:#f5ead4;--goldText:#e8d9bc;--line:#40536d;--sage:#1c2a40;--deep:#263b59;--gold:#f5ead4}
-body,main,#categories,#products,#order-steps,#faq,.soft{background:#0b1220!important;color:#f5ead4!important}
-body,body p,body li,body summary,body h1,body h2,body h3,body label,body .tag,body .price,body .info,body .detail-link{color:#f5ead4!important}
-body p,body .muted{color:#d5ddeb!important}
-header,header #menu,footer,.announce,.marquee{background:#142139!important;color:#f5ead4!important}
-header a,footer a,footer h3,.logo{color:#f5ead4!important}
-.hero{background:radial-gradient(ellipse at 80% 20%,#28466a,#101b30 65%,#0b1220)!important;color:#f5ead4!important}
-.wave{background:#0b1220!important}.wave path{fill:#182b45!important;stroke:#385674!important}.wave text{fill:#f5ead4!important}
-.card,.tiles button,.panel,.item,.page-note,dialog{background:linear-gradient(145deg,#23344d,#172337)!important;color:#f5ead4!important;border:1px solid #40536d!important}
-.art{background:radial-gradient(ellipse,#304761,#1b293e)!important}
-button,input,select,textarea{font-family:inherit}
-.btn,button[data-add],.chip[aria-pressed="true"],#openCart{background:#f5ead4!important;color:#111b2b!important;border:1px solid #f5ead4!important}
-.btn *,button[data-add] *,#openCart *{color:#111b2b!important}
-.btn.ghost,#toggle,.chip,.qty,input[type=search]{background:#20324d!important;color:#f5ead4!important;border:1px solid #506783!important}
-input::placeholder{color:#b9c6d9!important}.link{color:#f5ead4!important}
-.steps li{border-color:#40536d!important}.steps li::before{background:#f5ead4!important;color:#111b2b!important}
-.rv,.rv.in{opacity:1!important;transform:none!important}
-.card,.tiles button,.panel,.page-photo{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease!important;animation:none!important}
-.card:hover,.tiles button:hover,.panel:hover{transform:translateY(-5px);box-shadow:0 16px 34px #0006;border-color:#91b5df!important}
-.card .art img,.page-photo img{transition:transform .35s ease;filter:drop-shadow(0 12px 12px #0005)}
-.card:hover .art img,.page-photo:hover img{transform:scale(1.04) rotate(-1deg)}
-.btn{transition:transform .2s ease,box-shadow .2s ease!important}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0005}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+</script>
 </body></html>
