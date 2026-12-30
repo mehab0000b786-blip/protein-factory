@@ -7,7 +7,9 @@
 <title>Protein Factory Wadakkanchery | Whey Protein, Creatine & Gym Supplements in Thrissur</title>
 <meta name="claude:search" content="Online store page for a gym supplements shop. Visitors browse and search sample products, filter by category, fill a cart and send the order on WhatsApp. Light cream and sage design.">
 <meta name="description" content="Gym supplements in Wadakkanchery, Thrissur: whey protein, creatine, pre-workout, mass gainer and multivitamins near Ottupara Bus Stand. Order on WhatsApp.">
-<meta name="keywords" content="Gym Supplements in Wadakkanchery, Protein Shop in Thrissur, Whey Protein in Wadakkanchery, Creatine Shop Near Me, Sports Nutrition Store in Kerala, Protein Factory Wadakkanchery">
+<meta name="keywords" content="Protein Shop near Ottupara, Supplements Ottupara Bus Stand, Gym Supplements in Wadakkanchery, Protein Shop in Thrissur, Whey Protein in Wadakkanchery, Creatine Shop Near Me, Sports Nutrition Store in Kerala, Protein Factory Wadakkanchery">
+<link rel="canonical" href="https://proteinfactory-wky.github.io/">
+<meta property="og:url" content="https://proteinfactory-wky.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Protein Factory Wadakkanchery">
 <meta property="og:description" content="Gym supplements near Ottupara Bus Stand. Order on WhatsApp.">
@@ -307,6 +309,10 @@ IMG[19]="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJ
 <script>
 "use strict";
 /* ===== EDIT PRODUCTS HERE =====
+   photos: ["images/a1.jpg","images/a2.jpg"]  real photos (first one is the main photo)
+   mrp: 1000      cutting price (printed MRP on the pack)
+   hot: true      shows the Hot product badge
+   reviews: [{name:"Customer name",stars:5,text:"Their words"}]  real reviews only
    id must be unique. img: optional photo path such as "images/whey.jpg".
    Set SAMPLE to false only after every name and price is real. */
 const SAMPLE = true;
@@ -351,15 +357,19 @@ try {
 } catch (e) { cart = {}; }
 
 let category = "All";
+PRODUCTS.forEach(p => { if (p.photos && p.photos.length) p.img = p.photos[0]; });
+const rating = p => p.reviews && p.reviews.length ? (p.reviews.reduce((t,r)=>t+r.stars,0)/p.reviews.length).toFixed(1) : null;
+const stars = p => rating(p) ? `<span class="rate">${rating(p)} ★ <small>(${p.reviews.length})</small></span>` : SAMPLE ? `<span class="rate">4.7 ★ <small>sample</small></span>` : "";
+const hot = p => (p.hot ?? (SAMPLE && [1,2,5,10].includes(p.id))) ? '<span class="hot">Hot product</span>' : "";
 const pic = p => p.img ? `<img src="${p.img}" alt="${p.name} - Protein Factory Wadakkanchery" onerror="this.outerHTML=art(find(${p.id}))">` : art(p);
 function cardPricing(p){
- const mrp=p.mrp ?? (SAMPLE?({1:9999,2:5999,3:3499,4:6499,5:999,6:499,7:1299,8:1199,9:2499,10:3999})[p.id]:null);
+ const mrp=p.mrp ?? (SAMPLE?({1:9999,2:5999,3:3499,4:6499,5:999,6:499,7:1299,8:1199,9:2499,10:3999,11:799,12:999,13:599,14:549,15:799,16:2599,17:1599,18:399,19:499})[p.id]:null);
  return `<div class="price-line"><strong class="sale-price">${money(p.price)}</strong>${Number.isFinite(mrp)&&mrp>p.price?`<del class="mrp">${money(mrp)}</del><span class="saving">${Math.round((mrp-p.price)/mrp*100)}% off</span>`:''}</div>`;
 }
 function renderProducts(){
  const q = $("search").value.trim().toLowerCase();
  const list = PRODUCTS.filter(p => (category==="All" || p.cat===category) && (p.name+" "+p.cat).toLowerCase().includes(q));
- $("grid").innerHTML = list.map(p => `<article class="card shop-card"><a class="product-cover" href="#product/${p.id}" aria-label="View ${p.name}"><div class="art">${pic(p)}</div><div class="info"><span class="tag">${p.cat}</span><h3>${p.name}</h3>${cardPricing(p)}</div></a><div class="card-actions"><button class="btn" data-add="${p.id}">Add to cart</button><a class="view-link" href="#product/${p.id}">View details →</a></div></article>`).join("");
+ $("grid").innerHTML = list.map(p => `<article class="card shop-card"><a class="product-cover" href="#product/${p.id}" aria-label="View ${p.name}"><div class="art">${hot(p)}${pic(p).replace("<img ",'<img loading="lazy" decoding="async" ')}</div><div class="info"><span class="tag">${p.cat}</span><h3>${p.name}</h3>${stars(p)}${cardPricing(p)}</div></a><div class="card-actions"><button class="btn" data-add="${p.id}">Add to cart</button><a class="view-link" href="#product/${p.id}">View details →</a></div></article>`).join("");
  $("grid").querySelectorAll("img").forEach(i => i.onerror = () => {i.outerHTML = art(find(+i.closest('.product-cover').getAttribute('href').split('/').pop()));});
  $("status").textContent = list.length ? `${list.length} product(s) shown` : "No products match. Clear the search or choose All.";
 }
@@ -496,10 +506,18 @@ body .shop-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px #0006}
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  // Optional real MRP: add mrp: 1000 to the corresponding PRODUCTS entry.
  // Demo prices only: replace with the store's verified MRP before publishing.
- const demoMrp={1:9999,2:5999,3:3499,4:6499,5:999,6:499,7:1299,8:1199,9:2499,10:3999};
+ const demoMrp={1:9999,2:5999,3:3499,4:6499,5:999,6:499,7:1299,8:1199,9:2499,10:3999,11:799,12:999,13:599,14:549,15:799,16:2599,17:1599,18:399,19:499};
  function pricing(p){
   const mrp=p.mrp ?? (SAMPLE?demoMrp[p.id]:null);
   return `<div class="price-line"><strong class="sale-price">${money(p.price)}</strong>${Number.isFinite(mrp)&&mrp>p.price?`<del class="mrp">${money(mrp)}</del><span class="saving">${Math.round((mrp-p.price)/mrp*100)}% off</span>`:''}</div>`;
+ }
+ function gallery(p){
+  if(!p.photos||p.photos.length<2) return `<div class="page-photo">${pic(p)}</div>`;
+  return `<div class="slides">${p.photos.map((src,i)=>`<div class="page-photo" id="slide${i}"><img src="${esc(src)}" alt="${esc(p.name)} photo ${i+1}"></div>`).join('')}</div><div class="thumbs">${p.photos.map((src,i)=>`<button data-slide="${i}" aria-label="Photo ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('')}</div>`;
+ }
+ function reviewBlock(p){
+  const list=(p.reviews||[]).map(r=>`<div class="page-note"><b>${Number(r.stars)} ★ ${esc(r.name)}</b><p>${esc(r.text)}</p></div>`).join('')||'<p>No reviews yet. Bought this? Tell us how it went.</p>';
+  return `<section class="related-section"><h2>Customer reviews</h2>${list}<p><a class="btn ghost" target="_blank" rel="noopener" href="${wa('My review of '+p.name+': ')}">Write a review on WhatsApp</a></p></section>`;
  }
  function add(id){cart[id]=Math.min((cart[id]||0)+1,99);renderCart();}
  function route(){
@@ -508,9 +526,10 @@ body .shop-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px #0006}
   if(!p){document.title='Protein Factory Wadakkanchery | Gym Supplements';return;}
   document.title=p.name+' | Protein Factory';
   const related=[...PRODUCTS.filter(x=>x.id!==p.id&&x.cat===p.cat),...PRODUCTS.filter(x=>x.id!==p.id&&x.cat!==p.cat)];
-  body.innerHTML=`<div class="page-layout"><div class="page-photo">${pic(p)}</div><div class="page-info"><span class="tag">${esc(p.cat)}</span><h1>${esc(p.name)}</h1>${pricing(p)}<p>Confirm the exact pack, ingredients, availability and final price with the store.</p><div class="detail-actions"><button class="btn" id="pageAdd">Add to cart</button><button class="btn ghost" id="pageOrder">Order on WhatsApp</button></div><p class="page-note">${SAMPLE?'Sample listing and prices. ':''}Confirm details before ordering.</p></div></div><section class="related-section"><h2>More products</h2><p>Explore other products in the shop</p><div class="related-grid">${related.map(x=>`<a class="related-card" href="#product/${x.id}"><div class="related-photo">${pic(x)}</div><span class="tag">${esc(x.cat)}</span><strong>${esc(x.name)}</strong>${pricing(x)}<span class="view-link">View product →</span></a>`).join('')}</div></section>`;
+  body.innerHTML=`<div class="page-layout"><div>${gallery(p)}</div><div class="page-info"><span class="tag">${esc(p.cat)}</span>${hot(p)}<h1>${esc(p.name)}</h1>${stars(p)}${pricing(p)}<p>Confirm the exact pack, ingredients, availability and final price with the store.</p><div class="detail-actions"><button class="btn" id="pageAdd">Add to cart</button><button class="btn ghost" id="pageOrder">Order on WhatsApp</button></div><p class="page-note">${SAMPLE?'Sample listing and prices. ':''}Confirm details before ordering.</p></div></div>${reviewBlock(p)}<section class="related-section"><h2>More products</h2><p>Explore other products in the shop</p><div class="related-grid">${related.map(x=>`<a class="related-card" href="#product/${x.id}"><div class="related-photo">${pic(x)}</div><span class="tag">${esc(x.cat)}</span><strong>${esc(x.name)}</strong>${pricing(x)}<span class="view-link">View product →</span></a>`).join('')}</div></section>`;
   $('pageAdd').onclick=()=>{add(p.id);$('pageAdd').textContent='Added ✓';};
   $('pageOrder').onclick=()=>window.open(wa('Hello Protein Factory, I would like to order '+p.name+'. Please confirm stock and final price.'),'_blank','noopener');
+  body.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{const t=body.querySelector('.slides');t.scrollTo({left:t.clientWidth*b.dataset.slide,behavior:'smooth'});});
   window.scrollTo({top:0,behavior:'instant'});
  }
  window.addEventListener('hashchange',route);route();
@@ -538,4 +557,27 @@ body .product-cover:focus-visible,body .related-card:focus-visible{outline:3px s
 @media(max-width:480px){body .related-grid{gap:10px}body .related-grid .related-card{padding:9px}body .related-photo img,body .related-photo svg{height:125px}body .related-card .sale-price{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){body .related-grid .related-card{animation:none!important}}
 </style>
+<style>
+.art{position:relative}
+.hot{display:inline-block;background:#ffb020;color:#1a1200;font-size:.75rem;font-weight:800;border-radius:6px;padding:3px 9px;align-self:flex-start;width:max-content}
+.art .hot{position:absolute;left:10px;top:10px;z-index:2}
+.rate{align-self:flex-start;display:inline-block;width:max-content;background:#123d36;color:#a7f3d0;border-radius:6px;padding:2px 9px;font-weight:800;font-size:.85rem}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides .page-photo{flex:0 0 100%;scroll-snap-align:start}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.thumbs button{flex:0 0 64px;height:64px;border:1px solid #627a99;border-radius:10px;background:#19283e;cursor:pointer}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+#productPage:not([hidden]){animation:pageIn .35s ease-out}
+@keyframes pageIn{from{opacity:0;transform:translateX(24px)}}
+@media(prefers-reduced-motion:reduce){#productPage{animation:none!important}}
+</style>
+<script>
+/* 3D tilt for mouse users */
+if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
+ const g=document.getElementById("grid");
+ g.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
+  c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*9}deg)`;});
+ g.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform="";});
+}
+</script>
 </body></html>
